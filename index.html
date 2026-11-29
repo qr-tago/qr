@@ -78,21 +78,19 @@
     .view-section { display: none; flex: 1; flex-direction: column; }
     .view-section.active { display: flex; }
 
-    /* الشاشة الرئيسية متناسقة مع لوجو النيون الداكن */
     .home-screen {
       background: radial-gradient(circle at 50% 22%, #0c2454 0%, #071533 55%, #040b1a 100%);
       color: #ffffff;
-      padding: 26px 20px 24px;
+      padding: 24px 20px 22px;
       justify-content: space-between;
     }
 
-    .brand-hero { text-align: center; margin-top: 6px; }
+    .brand-hero { text-align: center; margin-top: 4px; }
     
-    /* إطار عرض اللوجو الجديد */
     .app-logo-frame {
-      width: 155px;
-      height: 155px;
-      margin: 0 auto 14px;
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 12px;
       border-radius: 28px;
       padding: 4px;
       background: linear-gradient(145deg, #38bdf8, #0d5be8);
@@ -108,7 +106,7 @@
     }
 
     .brand-subtitle {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #e0f2fe;
       margin-top: 4px;
@@ -117,18 +115,18 @@
 
     .tagline-center {
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #93c5fd;
-      margin: 10px 0 18px;
+      margin: 8px 0 14px;
     }
 
     .menu-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
     }
     .menu-tile {
       background: rgba(255, 255, 255, 0.96);
-      border: none; border-radius: 20px; padding: 18px 12px;
+      border: none; border-radius: 20px; padding: 16px 12px;
       text-align: center; cursor: pointer;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -136,22 +134,80 @@
     }
     .menu-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25); }
     .tile-icon {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: var(--blue-light); color: var(--blue-bright);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
     }
-    .tile-title { font-size: 1rem; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
-    .tile-sub { font-size: 0.78rem; font-weight: 700; color: var(--blue-bright); margin-top: 2px; }
+    .tile-title { font-size: 0.98rem; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
+    .tile-sub { font-size: 0.76rem; font-weight: 700; color: var(--blue-bright); margin-top: 2px; }
+
+    /* زر تثبيت التطبيق */
+    .btn-install-app {
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #04132b;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-install-app:hover { transform: scale(1.01); }
+
+    /* نافذة تعليمات التثبيت للآيفون أو المتصفحات الأخرى */
+    .install-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 11, 26, 0.8);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .install-modal-backdrop.show { display: flex; }
+    .install-modal-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 22px 18px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .install-modal-card img {
+      width: 72px; height: 72px; border-radius: 16px; margin-bottom: 10px;
+      border: 2px solid #0d5be8;
+    }
+    .install-steps-box {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.7;
+      margin: 12px 0 16px;
+    }
 
     .home-footer {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      color: rgba(255, 255, 255, 0.85); font-size: 0.85rem; font-weight: 700; padding-top: 6px;
+      color: rgba(255, 255, 255, 0.85); font-size: 0.85rem; font-weight: 700; padding-top: 4px;
     }
     .home-footer::before, .home-footer::after {
       content: ""; flex: 1; height: 1px; background: rgba(147, 197, 253, 0.25);
     }
 
-    /* شريط الرأس الداخلي مع صورة اللوجو المصغرة */
     .app-topbar {
       background: linear-gradient(90deg, #07193d, #0d5be8);
       color: #ffffff; padding: 12px 16px;
@@ -159,9 +215,7 @@
       box-shadow: 0 4px 14px rgba(13, 91, 232, 0.25);
       position: sticky; top: 0; z-index: 50;
     }
-    .topbar-brand {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; }
     .topbar-brand img {
       width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
       border: 1.5px solid #38bdf8;
@@ -364,6 +418,21 @@
 <div class="app-shell">
   <div id="globalAlert" class="alert"></div>
 
+  <!-- نافذة مساعدة التثبيت (تظهر إذا كان المتصفح لا يدعم التثبيت التلقائي مثل آيفون) -->
+  <div id="installHelpModal" class="install-modal-backdrop" onclick="closeInstallModal(event)">
+    <div class="install-modal-card">
+      <img src="logo.jpg" alt="شعار كلمني شكراً">
+      <h3 style="font-weight:900; color:#062156;">تثبيت تطبيق «كلمني شكراً»</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-top:4px;">أضف التطبيق إلى شاشة هاتفك الرئيسية للوصول السريع بلوجو التطبيق:</p>
+      <div class="install-steps-box">
+        <div>📱 <strong>على هواتف أندرويد (Chrome):</strong><br>اضغط على الثلاث نقاط (⋮) في أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</div>
+        <hr style="border-color:#cbd5e1; margin:8px 0;">
+        <div>🍏 <strong>على هواتف آيفون (Safari):</strong><br>اضغط على زر المشاركة (⍗) في أسفل الشاشة ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</div>
+      </div>
+      <button class="btn-main" onclick="document.getElementById('installHelpModal').classList.remove('show')">فهمت، إغلاق</button>
+    </div>
+  </div>
+
   <!-- 1. الشاشة الرئيسية -->
   <section id="homeView" class="view-section home-screen active">
     <div class="brand-hero">
@@ -416,6 +485,11 @@
         <div class="tile-sub">تنبيه ركنة أو لوحة</div>
       </button>
     </div>
+
+    <!-- زر تثبيت التطبيق على الشاشة الرئيسية -->
+    <button type="button" id="btnInstallApp" class="btn-install-app" onclick="triggerAppInstall()">
+      📲 تثبيت التطبيق على شاشة هاتفك
+    </button>
 
     <div class="home-footer">
       <span>🛡️ خصوصية تامة لسائقي السيارات</span>
@@ -723,8 +797,54 @@
   let activeStickerId = "";
   let activeOwnerPhone = "";
   let activeItemName = "";
+  let deferredInstallPrompt = null;
+
+  // تسجيل Service Worker وتفعيل زر التثبيت المباشر
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) btn.style.display = "flex";
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) btn.style.display = "none";
+    showAlert("تم تثبيت تطبيق «كلمني شكراً» على شاشة هاتفك بنجاح!", "success");
+  });
+
+  async function triggerAppInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+      }
+    } else {
+      document.getElementById("installHelpModal").classList.add("show");
+    }
+  }
+
+  function closeInstallModal(e) {
+    if (e.target.id === "installHelpModal") {
+      document.getElementById("installHelpModal").classList.remove("show");
+    }
+  }
 
   window.addEventListener("DOMContentLoaded", () => {
+    // إخفاء زر التثبيت إذا كان المستخدم يفتح التطبيق بالفعل من الشاشة الرئيسية
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const btn = document.getElementById("btnInstallApp");
+      if (btn) btn.style.display = "none";
+    }
+
     const saved = localStorage.getItem("qr_tago_session");
     if (saved) {
       try {
