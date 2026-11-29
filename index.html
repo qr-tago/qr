@@ -141,7 +141,6 @@
     .tile-title { font-size: 0.98rem; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
     .tile-sub { font-size: 0.76rem; font-weight: 700; color: var(--blue-bright); margin-top: 2px; }
 
-    /* زر تثبيت التطبيق */
     .btn-install-app {
       width: 100%;
       background: linear-gradient(90deg, #0284c7, #38bdf8);
@@ -162,7 +161,6 @@
     }
     .btn-install-app:hover { transform: scale(1.01); }
 
-    /* نافذة تعليمات التثبيت للآيفون أو المتصفحات الأخرى */
     .install-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -342,6 +340,27 @@
     }
     .btn-action-gps:disabled { opacity: 0.7; cursor: not-allowed; }
 
+    /* زر تواصل عبر واتساب فوق الشات الداخلي */
+    .btn-above-chat-wa {
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #25D366);
+      color: #ffffff;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-above-chat-wa:hover { transform: translateY(-2px); }
+
     .no-phone-note {
       background: #f1f5f9;
       border: 1px dashed #94a3b8;
@@ -418,7 +437,7 @@
 <div class="app-shell">
   <div id="globalAlert" class="alert"></div>
 
-  <!-- نافذة مساعدة التثبيت (تظهر إذا كان المتصفح لا يدعم التثبيت التلقائي مثل آيفون) -->
+  <!-- نافذة مساعدة التثبيت -->
   <div id="installHelpModal" class="install-modal-backdrop" onclick="closeInstallModal(event)">
     <div class="install-modal-card">
       <img src="logo.jpg" alt="شعار كلمني شكراً">
@@ -486,7 +505,6 @@
       </button>
     </div>
 
-    <!-- زر تثبيت التطبيق على الشاشة الرئيسية -->
     <button type="button" id="btnInstallApp" class="btn-install-app" onclick="triggerAppInstall()">
       📲 تثبيت التطبيق على شاشة هاتفك
     </button>
@@ -576,6 +594,12 @@
         صاحب السيارة يفضّل التواصل عبر الرسائل الفورية بالأسفل وسيصله تنبيه فوري.
       </div>
 
+      <!-- زرار تواصل عبر واتساب فوق الشات الداخلي مباشرة -->
+      <a id="btnAboveChatWhatsapp" href="#" target="_blank" class="btn-above-chat-wa" style="display:none;">
+        💬 تواصل عبر واتساب
+      </a>
+
+      <!-- بطاقة الشات / الرسالة الداخلية للمالك -->
       <div class="white-card">
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
           <span style="color:var(--blue-bright);">✉️</span> أرسل رسالة سريعة لصاحب السيارة
@@ -799,7 +823,6 @@
   let activeItemName = "";
   let deferredInstallPrompt = null;
 
-  // تسجيل Service Worker وتفعيل زر التثبيت المباشر
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -839,7 +862,6 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
-    // إخفاء زر التثبيت إذا كان المستخدم يفتح التطبيق بالفعل من الشاشة الرئيسية
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
       const btn = document.getElementById("btnInstallApp");
       if (btn) btn.style.display = "none";
@@ -960,18 +982,23 @@
 
         const directSection = document.getElementById("directContactSection");
         const noPhoneNote = document.getElementById("noPhoneNote");
+        const aboveChatWaBtn = document.getElementById("btnAboveChatWhatsapp");
 
         if (activeOwnerPhone) {
           const waNumber = formatWhatsAppNumber(activeOwnerPhone);
           const parkingWaText = encodeURIComponent(`🚨 تنبيه ركنة من «كلمني شكراً» (كود ${activeStickerId}):\nمرحباً، سيارتك (${activeItemName}) تغلق الطريق أو متوقفة صف ثاني، برجاء الحضور لتحريكها ولك جزيل الشكر.`);
           const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر استيكر «كلمني شكراً» رقم: ${activeStickerId}`);
+          const waLink = `https://wa.me/${waNumber}?text=${generalWaText}`;
           
           document.getElementById("btnParkingAlert").href = `https://wa.me/${waNumber}?text=${parkingWaText}`;
           document.getElementById("btnDirectCall").href = `tel:${activeOwnerPhone}`;
-          document.getElementById("btnDirectWhatsapp").href = `https://wa.me/${waNumber}?text=${generalWaText}`;
+          document.getElementById("btnDirectWhatsapp").href = waLink;
+          aboveChatWaBtn.href = waLink;
+          aboveChatWaBtn.style.display = "flex";
           directSection.style.display = "block";
           noPhoneNote.style.display = "none";
         } else {
+          aboveChatWaBtn.style.display = "none";
           directSection.style.display = "none";
           noPhoneNote.style.display = "block";
         }
