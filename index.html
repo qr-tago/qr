@@ -423,6 +423,71 @@
     }
     textarea { resize: vertical; min-height: 80px; }
 
+    /* تصميم أزرار التبديل المنفصلة في الإعدادات */
+    .toggle-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .toggle-card-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toggle-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .toggle-card-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .switch-toggle {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider-round {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: .3s;
+      border-radius: 26px;
+    }
+    .slider-round:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    .switch-toggle input:checked + .slider-round {
+      background-color: #16a34a;
+    }
+    .switch-toggle input:checked + .slider-round:before {
+      transform: translateX(22px);
+    }
+
     .btn-main {
       width: 100%;
       padding: 13px;
@@ -498,9 +563,6 @@
     .badge-active { background: #dcfce7; color: #166534; }
     .badge-lost { background: #fee2e2; color: #991b1b; }
     .badge-unread { background: #fef3c7; color: #92400e; }
-
-    .checkbox-row { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 700; }
-    .checkbox-row input { width: 18px; height: 18px; }
   </style>
 </head>
 <body>
@@ -619,7 +681,7 @@
 
       <div class="finder-heading">
         <h1>سيارة مسجلة في «كلمني شكراً»</h1>
-        <p>اختر سبب التواصل مع صاحب السيارة فوراً</p>
+        <p>اختر طريقة التواصل مع صاحب السيارة</p>
         <div style="margin-top:6px;">
           <span class="badge badge-active" id="resStatusBadge">نشط</span>
           <span style="font-size:0.85rem; font-weight:800; color:var(--blue-mid); margin-right:6px;">كود: <span id="resStickerId"></span></span>
@@ -632,24 +694,24 @@
       </div>
 
       <div id="directContactSection" class="quick-contact-box" style="display:none;">
-        <div class="quick-contact-title">تواصل سريع بضغطة واحدة مع صاحب السيارة</div>
+        <div class="quick-contact-title">خيارات التواصل المتاحة مع صاحب السيارة</div>
         <div class="contact-actions-grid">
-          <a id="btnParkingAlert" href="#" target="_blank" class="btn-action-parking">
+          <a id="btnParkingAlert" href="#" target="_blank" class="btn-action-parking" style="display:none;">
             🚨 تنبيه ركنة: سيارتك تغلق الطريق
           </a>
-          <a id="btnDirectCall" href="#" class="btn-action-call">📞 اتصال مباشر</a>
-          <a id="btnDirectWhatsapp" href="#" target="_blank" class="btn-action-wa">💬 واتساب</a>
-          <button type="button" id="btnSendGpsWhatsapp" class="btn-action-gps" onclick="sendLocationViaWhatsapp()">
+          <a id="btnDirectCall" href="#" class="btn-action-call" style="display:none;">📞 اتصال مباشر</a>
+          <a id="btnDirectWhatsapp" href="#" target="_blank" class="btn-action-wa" style="display:none;">💬 واتساب</a>
+          <button type="button" id="btnSendGpsWhatsapp" class="btn-action-gps" style="display:none;" onclick="sendLocationViaWhatsapp()">
             📍 عثرت على اللوحة المعدنية (إرسال موقعي GPS)
           </button>
         </div>
       </div>
 
       <div id="noPhoneNote" class="no-phone-note" style="display:none;">
-        صاحب السيارة يفضّل التواصل عبر الرسائل الفورية بالأسفل وسيصله تنبيه فوري.
+        صاحب السيارة يفضّل التواصل عبر الرسائل الداخلية بالأسفل وسيصله تنبيه فوري.
       </div>
 
-      <!-- زرار تواصل عبر واتساب فوق الشات الداخلي مباشرة -->
+      <!-- زرار تواصل عبر واتساب فوق الشات الداخلي -->
       <a id="btnAboveChatWhatsapp" href="#" target="_blank" class="btn-above-chat-wa" style="display:none;">
         💬 تواصل عبر واتساب
       </a>
@@ -748,12 +810,40 @@
           <label>رسالة تظهر لمن يمسح الكود (اختياري)</label>
           <textarea id="regRewardMsg" placeholder="اكتب ملاحظتك أو رسالة المكافأة..."></textarea>
         </div>
+
+        <!-- أزرار التحكم المنفصلة عند التسجيل -->
         <div class="form-group">
-          <label class="checkbox-row">
-            <input type="checkbox" id="regShowPhone" checked>
-            <span>تفعيل أزرار الاتصال والواتساب لمن يمسح الكود</span>
+          <label>خيارات التواصل المتاحة لمن يمسح الكود:</label>
+          
+          <label class="toggle-card">
+            <div class="toggle-card-info">
+              <span style="font-size:1.3rem;">📞</span>
+              <div>
+                <div class="toggle-card-title">تفعيل الاتصال المباشر</div>
+                <div class="toggle-card-sub">إظهار زر الاتصال الهاتفي برقمك</div>
+              </div>
+            </div>
+            <div class="switch-toggle">
+              <input type="checkbox" id="regEnableCall" checked>
+              <span class="slider-round"></span>
+            </div>
+          </label>
+
+          <label class="toggle-card">
+            <div class="toggle-card-info">
+              <span style="font-size:1.3rem;">💬</span>
+              <div>
+                <div class="toggle-card-title">تفعيل الواتساب</div>
+                <div class="toggle-card-sub">إظهار أزرار الواتساب وتنبيه الركنة وGPS</div>
+              </div>
+            </div>
+            <div class="switch-toggle">
+              <input type="checkbox" id="regEnableWhatsapp" checked>
+              <span class="slider-round"></span>
+            </div>
           </label>
         </div>
+
         <button class="btn-main" id="btnRegister" onclick="handleRegister()">تفعيل الاستيكر وإنشاء الحساب</button>
       </div>
     </div>
@@ -843,12 +933,40 @@
             <label>الرسالة التي تظهر لمن يمسح الكود</label>
             <textarea id="setRewardMsg" placeholder="اكتب رسالتك هنا..."></textarea>
           </div>
+
+          <!-- أزرار التحكم المنفصلة في الإعدادات -->
           <div class="form-group">
-            <label class="checkbox-row">
-              <input type="checkbox" id="setShowPhone">
-              <span>تفعيل أزرار الاتصال والواتساب لمن يمسح الكود</span>
+            <label>التحكم في أزرار التواصل:</label>
+
+            <label class="toggle-card">
+              <div class="toggle-card-info">
+                <span style="font-size:1.3rem;">📞</span>
+                <div>
+                  <div class="toggle-card-title">تفعيل الاتصال المباشر</div>
+                  <div class="toggle-card-sub">السماح بالاتصال الهاتفي المباشر برقمك</div>
+                </div>
+              </div>
+              <div class="switch-toggle">
+                <input type="checkbox" id="setEnableCall">
+                <span class="slider-round"></span>
+              </div>
+            </label>
+
+            <label class="toggle-card">
+              <div class="toggle-card-info">
+                <span style="font-size:1.3rem;">💬</span>
+                <div>
+                  <div class="toggle-card-title">تفعيل الواتساب</div>
+                  <div class="toggle-card-sub">السماح بالتواصل عبر واتساب وإرسال موقع GPS</div>
+                </div>
+              </div>
+              <div class="switch-toggle">
+                <input type="checkbox" id="setEnableWhatsapp">
+                <span class="slider-round"></span>
+              </div>
             </label>
           </div>
+
           <div class="form-group">
             <label>كلمة مرور جديدة (اختياري)</label>
             <input type="password" id="setNewPass" placeholder="••••••••">
@@ -869,7 +987,6 @@
   let activeStickerId = "";
   let activeOwnerPhone = "";
   let activeItemName = "";
-  let deferredInstallPrompt = null;
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -877,6 +994,7 @@
     });
   }
 
+  let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
@@ -980,7 +1098,23 @@
     let digits = String(rawPhone || "").replace(/\D/g, "");
     if (digits.startsWith("00")) digits = digits.substring(2);
     else if (digits.startsWith("01") && digits.length === 11) digits = "2" + digits;
+    else if (digits.length === 10 && digits.startsWith("1")) digits = "20" + digits;
     return digits;
+  }
+
+  // دالة ذكية لدمج خياري الاتصال والواتساب دون الحاجة لتعديل السيرفر
+  function encodeContactPrefs(enableCall, enableWa) {
+    if (enableCall && enableWa) return "BOTH";
+    if (enableCall) return "CALL";
+    if (enableWa) return "WA";
+    return false;
+  }
+
+  function decodeContactPrefs(rawVal) {
+    if (rawVal === "CALL") return { call: true, wa: false };
+    if (rawVal === "WA") return { call: false, wa: true };
+    if (rawVal === "BOTH" || rawVal === true || rawVal === "نعم") return { call: true, wa: true };
+    return { call: false, wa: false };
   }
 
   async function postToServer(payload) {
@@ -1009,6 +1143,10 @@
         activeItemName = data.itemName || "سيارة مسجلة";
         activeOwnerPhone = String(data.publicContact || "").trim();
 
+        // قراءة تفضيلات الظهور (هل الاتصال مفعّل أم الواتساب أم كلاهما)
+        const rawMode = data.contactMode || (activeOwnerPhone ? "BOTH" : "NONE");
+        const prefs = decodeContactPrefs(rawMode);
+
         document.getElementById("resTopTitle").textContent = activeItemName;
         document.getElementById("resStickerId").textContent = data.stickerId;
 
@@ -1028,18 +1166,42 @@
         const directSection = document.getElementById("directContactSection");
         const noPhoneNote = document.getElementById("noPhoneNote");
         const aboveChatWaBtn = document.getElementById("btnAboveChatWhatsapp");
+        const callBtn = document.getElementById("btnDirectCall");
+        const waBtn = document.getElementById("btnDirectWhatsapp");
+        const parkingBtn = document.getElementById("btnParkingAlert");
+        const gpsBtn = document.getElementById("btnSendGpsWhatsapp");
 
-        if (activeOwnerPhone) {
+        if (activeOwnerPhone && (prefs.call || prefs.wa)) {
           const waNumber = formatWhatsAppNumber(activeOwnerPhone);
           const parkingWaText = encodeURIComponent(`🚨 تنبيه ركنة من «كلمني شكراً» (كود ${activeStickerId}): سيارتك (${activeItemName}) تغلق الطريق.`);
           const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر كود «كلمني شكراً» رقم: ${activeStickerId}`);
           const waLink = `https://wa.me/${waNumber}?text=${generalWaText}`;
-          
-          document.getElementById("btnParkingAlert").href = `https://wa.me/${waNumber}?text=${parkingWaText}`;
-          document.getElementById("btnDirectCall").href = `tel:${activeOwnerPhone}`;
-          document.getElementById("btnDirectWhatsapp").href = waLink;
-          aboveChatWaBtn.href = waLink;
-          aboveChatWaBtn.style.display = "flex";
+
+          // إظهار أو إخفاء زر الاتصال
+          if (prefs.call) {
+            callBtn.href = `tel:${activeOwnerPhone}`;
+            callBtn.style.display = "flex";
+          } else {
+            callBtn.style.display = "none";
+          }
+
+          // إظهار أو إخفاء أزرار الواتساب
+          if (prefs.wa) {
+            parkingBtn.href = `https://wa.me/${waNumber}?text=${parkingWaText}`;
+            waBtn.href = waLink;
+            aboveChatWaBtn.href = waLink;
+
+            parkingBtn.style.display = "flex";
+            waBtn.style.display = "flex";
+            gpsBtn.style.display = "flex";
+            aboveChatWaBtn.style.display = "flex";
+          } else {
+            parkingBtn.style.display = "none";
+            waBtn.style.display = "none";
+            gpsBtn.style.display = "none";
+            aboveChatWaBtn.style.display = "none";
+          }
+
           directSection.style.display = "block";
           noPhoneNote.style.display = "none";
         } else {
@@ -1127,7 +1289,9 @@
     const email = document.getElementById("regEmail").value.trim();
     const itemName = document.getElementById("regItemName").value.trim() || "سيارة ملاكي";
     const rewardMessage = document.getElementById("regRewardMsg").value.trim();
-    const showPhone = document.getElementById("regShowPhone").checked;
+    const enableCall = document.getElementById("regEnableCall").checked;
+    const enableWa = document.getElementById("regEnableWhatsapp").checked;
+    const showPhone = encodeContactPrefs(enableCall, enableWa);
 
     if (!stickerId) return showAlert("يرجى إدخال رقم الاستيكر", "error");
     if (username.length < 3) return showAlert("اسم المستخدم 3 أحرف على الأقل", "error");
@@ -1221,7 +1385,10 @@
     document.getElementById("setContact").value = data.user.contact || "";
     document.getElementById("setEmail").value = data.user.email || "";
     document.getElementById("setRewardMsg").value = data.user.rewardMessage || "";
-    document.getElementById("setShowPhone").checked = Boolean(data.user.showPhone);
+
+    const prefs = decodeContactPrefs(data.user.showPhone);
+    document.getElementById("setEnableCall").checked = prefs.call;
+    document.getElementById("setEnableWhatsapp").checked = prefs.wa;
 
     const box = document.getElementById("singleStickerBox");
     const s = data.sticker;
@@ -1311,7 +1478,9 @@
     const contact = document.getElementById("setContact").value.trim();
     const email = document.getElementById("setEmail").value.trim();
     const rewardMessage = document.getElementById("setRewardMsg").value.trim();
-    const showPhone = document.getElementById("setShowPhone").checked;
+    const enableCall = document.getElementById("setEnableCall").checked;
+    const enableWa = document.getElementById("setEnableWhatsapp").checked;
+    const showPhone = encodeContactPrefs(enableCall, enableWa);
     const newPassword = document.getElementById("setNewPass").value;
 
     if (newPassword && newPassword.length < 6) {
