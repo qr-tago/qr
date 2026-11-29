@@ -864,4 +864,344 @@
     switchView("registerView");
   }
 
-  function orderViaWhatsapp()
+  function orderViaWhatsapp() {
+    const name = document.getElementById("orderName").value.trim() || "عميل جديد";
+    const qty = document.getElementById("orderQty").value;
+    const city = document.getElementById("orderCity").value.trim() || "غير محدد";
+    const msg = `مرحباً «كلمني شكراً»، أرغب في طلب:\n- الاسم: ${name}\n- الباقة: ${qty}\n- العنوان: ${city}`;
+    window.open(`https://wa.me/${SALES_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function formatWhatsAppNumber(rawPhone) {
+    let digits = String(rawPhone || "").replace(/\D/g, "");
+    if (digits.startsWith("00")) digits = digits.substring(2);
+    else if (digits.startsWith("01") && digits.length === 11) digits = "2" + digits;
+    else if (digits.length === 10 && digits.startsWith("1")) digits = "20" + digits;
+    return digits;
+  }
+
+  async function postToServer(payload) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function handleLookup() {
+    const code = document.getElementById("scanInput").value.trim().toUpperCase();
+    if (!code) return showAlert("يرجى إدخال رقم الاستيكر أولاً", "error");
+
+    const btn = document.getElementById("btnLookup");
+    if (btn) { btn.disabled = true; btn.textContent = "جاري الفحص..."; }
+    document.getElementById("unregisteredCard").style.display = "none";
+
+    try {
+      const res = await fetch(`${API_URL}?action=lookup&id=${encodeURIComponent(code)}`);
+      const data = await res.json();
+
+      if (data.status === "found") {
+        activeStickerId = data.stickerId;
+        activeItemName = data.itemName || "سيارة مسجلة";
+        activeOwnerPhone = String(data.publicContact || "").trim();
+
+        document.getElementById("resTopTitle").textContent = activeItemName;
+        document.getElementById("resStickerId").textContent = data.stickerId;
+
+        const badge = document.getElementById("resStatusBadge");
+        const statusText = data.stickerStatus || "نشط";
+        badge.textContent = statusText;
+        badge.className = statusText === "مفقود" ? "badge badge-lost" : "badge badge-active";
+
+        const rewardBox = document.getElementById("rewardBox");
+        if (data.rewardMessage) {
+          document.getElementById("resRewardText").textContent = data.rewardMessage;
+          rewardBox.style.display = "block";
+        } else {
+          rewardBox.style.display = "none";
+        }
+
+        const aboveChatWaBtn = document.getElementById("btnAboveChatWhatsapp");
+        if (activeOwnerPhone) {
+          const waNumber = formatWhatsAppNumber(activeOwnerPhone);
+          const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر كود «كلمني شكراً» رقم: ${activeStickerId}`);
+          aboveChatWaBtn.href = `https://wa.me/${waNumber}?text=${generalWaText}`;
+          aboveChatWaBtn.style.display = "flex";
+        } else {
+          aboveChatWaBtn.style.display = "none";
+        }
+
+        switchView("finderView");
+      } else {
+        switchView("scanSearchView");
+        document.getElementById("unregisteredCard").style.display = "block";
+      }
+    } catch (err) {
+      showAlert("حدث خطأ أثناء الاتصال بالخادم، حاول مرة أخرى", "error");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "متابعة"; }
+    }
+  }
+
+  async function handleSendMessage() {
+    const message = document.getElementById("finderMessage").value.trim();
+    const senderContact = document.getElementById("finderContact").value.trim();
+    if (!message) return showAlert("يرجى كتابة نص الرسالة أولاً", "error");
+
+    const btn = document.getElementById("btnSendMsg");
+    btn.disabled = true;
+    btn.textContent = "جاري الإرسال...";
+
+    try {
+      const data = await postToServer({
+        action: "sendMessage",
+        stickerId: activeStickerId,
+        message,
+        senderContact
+      });
+      if (data.status === "success") {
+        showAlert("تم إرسال رسالتك لصاحب السيارة بنجاح!", "success");
+        document.getElementById("finderMessage").value = "";
+        document.getElementById("finderContact").value = "";
+      } else {
+        showAlert(data.message || "تعذر إرسال الرسالة", "error");
+      }
+    } catch (err) {
+      showAlert("خطأ في الاتصال بالخادم", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✈️ إرسال التنبيه لصاحب السيارة";
+    }
+  }
+
+  async function handleRegister() {
+    const stickerId = document.getElementById("regSticker").value.trim().toUpperCase();
+    const username = document.getElementById("regUser").value.trim();
+    const password = document.getElementById("regPass").value;
+    const confirm = document.getElementById("regPassConfirm").value;
+    const contact = document.getElementById("regContact").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const itemName = document.getElementById("regItemName").value.trim() || "سيارة ملاكي";
+    const rewardMessage = document.getElementById("regRewardMsg").value.trim();
+
+    if (!stickerId) return showAlert("يرجى إدخال رقم الاستيكر", "error");
+    if (username.length < 3) return showAlert("اسم المستخدم 3 أحرف على الأقل", "error");
+    if (password.length < 6) return showAlert("كلمة المرور 6 أحرف على الأقل", "error");
+    if (password !== confirm) return showAlert("كلمتا المرور غير متطابقتين", "error");
+    if (!contact) return showAlert("رقم الهاتف / الواتساب إجباري للتواصل", "error");
+
+    const btn = document.getElementById("btnRegister");
+    btn.disabled = true;
+    btn.textContent = "جاري التفعيل...";
+
+    try {
+      const data = await postToServer({
+        action: "register",
+        username, password, contact, email, stickerId, itemName, rewardMessage,
+        showPhone: true
+      });
+      if (data.status === "success") {
+        currentSession = { username, password };
+        localStorage.setItem("qr_tago_session", JSON.stringify(currentSession));
+        updateHomeAuthTile(true);
+        showAlert(data.message, "success");
+        switchView("dashboardView");
+      } else {
+        showAlert(data.message || "فشل إنشاء الحساب", "error");
+      }
+    } catch (err) {
+      showAlert("خطأ في الاتصال بالخادم", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "تفعيل الاستيكر وإنشاء الحساب";
+    }
+  }
+
+  async function handleLogin() {
+    const username = document.getElementById("loginUser").value.trim();
+    const password = document.getElementById("loginPass").value;
+    if (!username || !password) return showAlert("أدخل اسم المستخدم وكلمة المرور", "error");
+
+    const btn = document.getElementById("btnLogin");
+    btn.disabled = true;
+    btn.textContent = "جاري الدخول...";
+
+    try {
+      const data = await postToServer({ action: "login", username, password });
+      if (data.status === "success") {
+        currentSession = { username: data.user.username, password };
+        localStorage.setItem("qr_tago_session", JSON.stringify(currentSession));
+        updateHomeAuthTile(true);
+        renderDashboard(data);
+        switchView("dashboardView");
+      } else {
+        showAlert(data.message || "بيانات الدخول غير صحيحة", "error");
+      }
+    } catch (err) {
+      showAlert("خطأ في الاتصال بالخادم", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "دخول إلى الحساب";
+    }
+  }
+
+  function logout() {
+    currentSession = null;
+    localStorage.removeItem("qr_tago_session");
+    updateHomeAuthTile(false);
+    switchView("homeView");
+    showAlert("تم تسجيل الخروج بنجاح", "info");
+  }
+
+  async function refreshDashboard() {
+    if (!currentSession) return;
+    try {
+      const data = await postToServer({
+        action: "login",
+        username: currentSession.username,
+        password: currentSession.password
+      });
+      if (data.status === "success") renderDashboard(data);
+      else logout();
+    } catch (err) {
+      showAlert("تعذر تحديث البيانات", "error");
+    }
+  }
+
+  function getQrImageUrl(stickerId) {
+    const targetUrl = `${SITE_BASE_URL}?id=${encodeURIComponent(stickerId)}`;
+    return `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(targetUrl)}`;
+  }
+
+  function renderDashboard(data) {
+    document.getElementById("dashUsername").textContent = data.user.username;
+    document.getElementById("setContact").value = data.user.contact || "";
+    document.getElementById("setEmail").value = data.user.email || "";
+    document.getElementById("setRewardMsg").value = data.user.rewardMessage || "";
+
+    const box = document.getElementById("singleStickerBox");
+    const s = data.sticker;
+    if (!s) {
+      box.innerHTML = `<div class="white-card"><p>لا يوجد استيكر مربوط بهذا الحساب.</p></div>`;
+    } else {
+      box.innerHTML = `
+        <div class="white-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <strong style="font-size:1.05rem;">${escapeHtml(s.itemName)}</strong>
+              <span style="display:block; font-size:0.8rem; color:var(--text-muted);">كود السيارة: ${s.stickerId}</span>
+            </div>
+            <select onchange="handleUpdateSticker('${s.stickerId}', this.value)" style="width:auto; padding:6px 10px;">
+              <option value="نشط" ${s.status === 'نشط' ? 'selected' : ''}>نشط</option>
+              <option value="مفقود" ${s.status === 'مفقود' ? 'selected' : ''}>اللوحة مفقودة</option>
+              <option value="تم الاسترجاع" ${s.status === 'تم الاسترجاع' ? 'selected' : ''}>تم الاسترجاع</option>
+            </select>
+          </div>
+          <div class="qr-preview-box">
+            <img src="${getQrImageUrl(s.stickerId)}" alt="QR ${s.stickerId}">
+            <div style="font-weight:900; font-size:1.1rem; margin-top:6px; color:var(--blue-deep);">${s.stickerId}</div>
+          </div>
+          <button class="btn-main" onclick="copyStickerLink('${s.stickerId}')">نسخ رابط الاستيكر المباشر</button>
+        </div>
+      `;
+    }
+
+    const msgList = document.getElementById("messagesList");
+    document.getElementById("msgCount").textContent = data.messages.length;
+    if (data.messages.length === 0) {
+      msgList.innerHTML = `<div class="white-card"><p style="text-align:center; color:var(--text-muted);">لا توجد تنبيهات واردة حتى الآن.</p></div>`;
+    } else {
+      msgList.innerHTML = data.messages.map(m => `
+        <div class="white-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>كود: ${m.stickerId}</strong>
+            <span class="badge ${m.status === 'غير مقروءة' ? 'badge-unread' : 'badge-active'}">${m.status}</span>
+          </div>
+          <p style="margin-bottom:8px; line-height:1.5;">${escapeHtml(m.text)}</p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">تواصل المرسل: <strong>${escapeHtml(m.senderContact)}</strong></p>
+          ${m.reply ? `<div style="margin-top:8px; padding:8px; background:#dcfce7; border-radius:8px; font-size:0.85rem; color:#166534;">ردك: ${escapeHtml(m.reply)}</div>` : `
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <input type="text" id="reply_${m.messageId}" placeholder="اكتب ملاحظة..." style="padding:8px;">
+              <button class="btn-main" style="width:auto; padding:8px 14px;" onclick="handleReply('${m.messageId}')">حفظ</button>
+            </div>
+          `}
+        </div>
+      `).join("");
+    }
+  }
+
+  function copyStickerLink(stickerId) {
+    const link = `${SITE_BASE_URL}?id=${stickerId}`;
+    navigator.clipboard.writeText(link).then(() => {
+      showAlert("تم نسخ الرابط: " + link, "success");
+    });
+  }
+
+  async function handleUpdateSticker(stickerId, newStatus) {
+    const data = await postToServer({
+      action: "updateSticker",
+      username: currentSession.username,
+      password: currentSession.password,
+      stickerId,
+      stickerStatus: newStatus
+    });
+    if (data.status === "success") showAlert("تم تحديث الحالة", "success");
+  }
+
+  async function handleReply(messageId) {
+    const reply = document.getElementById(`reply_${messageId}`).value.trim();
+    const data = await postToServer({
+      action: "replyMessage",
+      username: currentSession.username,
+      password: currentSession.password,
+      messageId,
+      reply
+    });
+    if (data.status === "success") {
+      showAlert("تم الحفظ", "success");
+      refreshDashboard();
+    }
+  }
+
+  async function handleUpdateSettings() {
+    const contact = document.getElementById("setContact").value.trim();
+    const email = document.getElementById("setEmail").value.trim();
+    const rewardMessage = document.getElementById("setRewardMsg").value.trim();
+    const newPassword = document.getElementById("setNewPass").value;
+
+    if (!contact) return showAlert("رقم الهاتف / الواتساب إجباري", "error");
+    if (newPassword && newPassword.length < 6) {
+      return showAlert("كلمة المرور الجديدة 6 أحرف على الأقل", "error");
+    }
+
+    const data = await postToServer({
+      action: "updateSettings",
+      username: currentSession.username,
+      password: currentSession.password,
+      contact, email, rewardMessage,
+      showPhone: true,
+      newPassword
+    });
+
+    if (data.status === "success") {
+      if (newPassword) {
+        currentSession.password = newPassword;
+        localStorage.setItem("qr_tago_session", JSON.stringify(currentSession));
+        document.getElementById("setNewPass").value = "";
+      }
+      showAlert(data.message, "success");
+    } else {
+      showAlert(data.message, "error");
+    }
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text || "";
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
