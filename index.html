@@ -338,7 +338,7 @@
     }
     .btn-action-wa {
       background: #25D366;
-      color: #052e16;
+      color: #ffffff;
       padding: 12px 10px;
       border-radius: 14px;
       text-decoration: none;
@@ -347,9 +347,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
-    /* عندما يكون زر الاتصال مخفياً يتمدد زر الواتساب ليأخذ العرض بالكامل */
     .btn-action-wa.full-span {
       grid-column: 1 / -1;
     }
@@ -383,21 +382,32 @@
       gap: 8px;
     }
 
+    /* زر الواتساب بالأيقونة الرسمية فوق مربع الرسالة الداخلية */
     .btn-above-chat-wa {
       width: 100%;
-      background: #16a34a;
+      background: linear-gradient(90deg, #16a34a, #25D366);
       color: #ffffff;
       padding: 14px 16px;
       border-radius: 16px;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 900;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-above-chat-wa:hover {
+      transform: translateY(-2px);
+    }
+    .wa-svg-icon {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+      flex-shrink: 0;
     }
 
     .form-group { margin-bottom: 14px; }
@@ -415,7 +425,7 @@
     }
     textarea { resize: vertical; min-height: 80px; }
 
-    /* زر التبديل الواحد للاتصال المباشر فقط */
+    /* زر التبديل المنفصل للاتصال المباشر فقط */
     .toggle-card {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
@@ -500,7 +510,7 @@
 
     .btn-whatsapp-full {
       background: var(--whatsapp);
-      color: #052e16;
+      color: #ffffff;
     }
 
     .bottom-banner-pill {
@@ -685,7 +695,7 @@
         <span id="resRewardText"></span>
       </div>
 
-      <!-- بطاقة التواصل السريع (الواتساب إجباري، والاتصال المباشر حسب اختيار المالك) -->
+      <!-- بطاقة التواصل السريع (الواتساب إجباري، والاتصال المباشر منفصل حسب اختيار المالك) -->
       <div id="directContactSection" class="quick-contact-box" style="display:none;">
         <div class="quick-contact-title">تواصل سريع بضغطة واحدة مع صاحب السيارة</div>
         <div class="contact-actions-grid">
@@ -693,16 +703,22 @@
             🚨 تنبيه ركنة: سيارتك تغلق الطريق
           </a>
           <a id="btnDirectCall" href="#" class="btn-action-call">📞 اتصال مباشر</a>
-          <a id="btnDirectWhatsapp" href="#" target="_blank" class="btn-action-wa">💬 واتساب</a>
+          <a id="btnDirectWhatsapp" href="#" target="_blank" class="btn-action-wa">
+            <svg class="wa-svg-icon" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>واتساب</span>
+          </a>
           <button type="button" id="btnSendGpsWhatsapp" class="btn-action-gps" onclick="sendLocationViaWhatsapp()">
             📍 عثرت على اللوحة المعدنية (إرسال موقعي GPS)
           </button>
         </div>
       </div>
 
-      <!-- زرار تواصل عبر واتساب فوق الشات الداخلي (إجباري دائماً) -->
+      <!-- زرار بأيقونة الواتساب فوق مربع الرسالة الداخلية مباشرة -->
       <a id="btnAboveChatWhatsapp" href="#" target="_blank" class="btn-above-chat-wa" style="display:none;">
-        💬 تواصل عبر واتساب
+        <svg class="wa-svg-icon" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>تواصل عبر واتساب</span>
       </a>
 
       <!-- بطاقة الشات / الرسالة الداخلية للمالك -->
@@ -800,7 +816,7 @@
           <textarea id="regRewardMsg" placeholder="اكتب ملاحظتك أو رسالة المكافأة..."></textarea>
         </div>
 
-        <!-- زر واحد فقط للتحكم في الاتصال المباشر (والواتساب يعمل دائماً) -->
+        <!-- زر منفصل لتفعيل أو إلغاء الاتصال المباشر فقط -->
         <div class="form-group">
           <label class="toggle-card">
             <div class="toggle-card-info">
@@ -860,7 +876,8 @@
           <input type="text" id="orderCity" placeholder="مثال: بني سويف - الفشن">
         </div>
         <button type="button" class="btn-main btn-whatsapp-full" onclick="orderViaWhatsapp()">
-          💬 اطلب الآن عبر واتساب
+          <svg class="wa-svg-icon" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>اطلب الآن عبر واتساب</span>
         </button>
       </div>
     </div>
@@ -907,7 +924,7 @@
             <textarea id="setRewardMsg" placeholder="اكتب رسالتك هنا..."></textarea>
           </div>
 
-          <!-- زر واحد فقط لإلغاء أو تفعيل الاتصال المباشر (والواتساب إجباري دائماً) -->
+          <!-- زر منفصل لتفعيل أو إلغاء الاتصال المباشر فقط -->
           <div class="form-group">
             <label class="toggle-card">
               <div class="toggle-card-info">
@@ -1083,7 +1100,6 @@
       if (data.status === "found") {
         activeStickerId = data.stickerId;
         activeItemName = data.itemName || "سيارة مسجلة";
-        // الرقم يرجع دائماً للواتساب (والتحكم يكون في إظهار الاتصال المباشر فقط)
         activeOwnerPhone = String(data.publicContact || "").trim();
         const allowDirectCall = (data.allowDirectCall !== false);
 
@@ -1120,7 +1136,6 @@
           aboveChatWaBtn.style.display = "flex";
           directSection.style.display = "block";
 
-          // التحكم في إظهار أو إلغاء زر الاتصال المباشر فقط
           if (allowDirectCall) {
             callBtn.href = `tel:${activeOwnerPhone}`;
             callBtn.style.display = "flex";
