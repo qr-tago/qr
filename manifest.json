@@ -1,0 +1,26 @@
+{
+  "name": "كلمني شكراً",
+  "short_name": "كلمني شكراً",
+  "description": "نظام التواصل الذكي للركنة وحماية اللوحة المعدنية",
+  "start_url": "/qr/",
+  "scope": "/qr/",
+  "display": "standalone",
+  "background_color": "#040b1a",
+  "theme_color": "#07193d",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
