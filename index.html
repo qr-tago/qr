@@ -23,10 +23,7 @@
       --surface-soft: #f4f7fc;
       --text-dark: #0f172a;
       --text-muted: #64748b;
-      --success: #16a34a;
       --whatsapp: #25D366;
-      --warning: #f59e0b;
-      --danger: #dc2626;
       --border-light: #e2e8f0;
     }
 
@@ -69,8 +66,7 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       text-align: center;
     }
-    .alert.show { display: block; animation: slideDown 0.25s ease; }
-    @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .alert.show { display: block; }
     .alert-error { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; }
     .alert-success { background: #dcfce7; border: 1px solid #22c55e; color: #166534; }
     .alert-info { background: #dbeafe; border: 1px solid #3b82f6; color: #1e40af; }
@@ -94,7 +90,7 @@
       border-radius: 28px;
       padding: 4px;
       background: linear-gradient(145deg, #38bdf8, #0d5be8);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.45), 0 12px 28px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.45);
       overflow: hidden;
     }
     .app-logo-frame img {
@@ -110,7 +106,6 @@
       font-weight: 800;
       color: #e0f2fe;
       margin-top: 4px;
-      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
     }
 
     .tagline-center {
@@ -122,23 +117,37 @@
     }
 
     .menu-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .menu-tile {
       background: rgba(255, 255, 255, 0.96);
-      border: none; border-radius: 20px; padding: 16px 12px;
-      text-align: center; cursor: pointer;
+      border: none;
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .menu-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25); }
     .tile-icon {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: var(--blue-light); color: var(--blue-bright);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      color: var(--blue-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      font-size: 1.2rem;
     }
-    .tile-title { font-size: 0.98rem; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
+    .tile-title { font-size: 0.98rem; font-weight: 800; color: var(--text-dark); }
     .tile-sub { font-size: 0.76rem; font-weight: 700; color: var(--blue-bright); margin-top: 2px; }
 
     .btn-install-app {
@@ -156,10 +165,7 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
-      transition: transform 0.15s ease;
     }
-    .btn-install-app:hover { transform: scale(1.01); }
 
     .install-modal-backdrop {
       position: fixed;
@@ -180,10 +186,12 @@
       max-width: 390px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
     .install-modal-card img {
-      width: 72px; height: 72px; border-radius: 16px; margin-bottom: 10px;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      margin-bottom: 10px;
       border: 2px solid #0d5be8;
     }
     .install-steps-box {
@@ -199,63 +207,102 @@
     }
 
     .home-footer {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      color: rgba(255, 255, 255, 0.85); font-size: 0.85rem; font-weight: 700; padding-top: 4px;
-    }
-    .home-footer::before, .home-footer::after {
-      content: ""; flex: 1; height: 1px; background: rgba(147, 197, 253, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .app-topbar {
       background: linear-gradient(90deg, #07193d, #0d5be8);
-      color: #ffffff; padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(13, 91, 232, 0.25);
-      position: sticky; top: 0; z-index: 50;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
     .topbar-brand { display: flex; align-items: center; gap: 10px; }
     .topbar-brand img {
-      width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
       border: 1.5px solid #38bdf8;
     }
     .app-topbar h2 { font-size: 1.08rem; font-weight: 800; margin: 0; }
     .icon-btn {
-      background: rgba(255, 255, 255, 0.16); border: none; color: #ffffff;
-      width: 36px; height: 36px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
     .screen-body { padding: 18px 16px 28px; flex: 1; display: flex; flex-direction: column; }
 
     .status-emblem {
-      width: 82px; height: 82px; margin: 2px auto 10px; border-radius: 50%;
-      background: radial-gradient(circle, #dbeafe 0%, #eff6ff 70%, transparent 100%);
-      display: flex; align-items: center; justify-content: center; position: relative;
+      width: 82px;
+      height: 82px;
+      margin: 2px auto 10px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
       font-size: 2.2rem;
     }
     .check-badge {
-      position: absolute; bottom: 6px; left: 8px; width: 26px; height: 26px; border-radius: 50%;
-      background: #22c55e; color: white; display: flex; align-items: center; justify-content: center;
-      border: 2px solid #ffffff; box-shadow: 0 3px 8px rgba(34, 197, 94, 0.4); font-size: 0.85rem; font-weight: 900;
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
     }
 
     .finder-heading { text-align: center; margin-bottom: 14px; }
     .finder-heading h1 { font-size: 1.22rem; font-weight: 900; color: var(--text-dark); margin-bottom: 4px; }
-    .finder-heading p { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+    .finder-heading p { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
 
     .white-card {
       background: var(--surface-white);
-      border-radius: 20px; padding: 18px;
+      border-radius: 20px;
+      padding: 18px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border-light); margin-bottom: 14px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
     }
 
     .reward-pill {
-      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 14px; color: #92400e; font-size: 0.9rem; font-weight: 700;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
-    .reward-pill strong { display: block; color: #b45309; margin-bottom: 2px; }
 
     .quick-contact-box {
       background: #ffffff;
@@ -263,7 +310,6 @@
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(13, 91, 232, 0.08);
     }
     .quick-contact-title {
       font-size: 0.95rem;
@@ -289,7 +335,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(13, 91, 232, 0.25);
     }
     .btn-action-wa {
       background: #25D366;
@@ -303,28 +348,24 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
     }
     .btn-action-parking {
       grid-column: 1 / -1;
-      background: linear-gradient(90deg, #d97706, #f59e0b);
+      background: #d97706;
       color: #ffffff;
-      border: none;
       padding: 13px 12px;
       border-radius: 14px;
       font-weight: 800;
       font-size: 0.94rem;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 5px 14px rgba(217, 119, 6, 0.3);
       text-decoration: none;
     }
     .btn-action-gps {
       grid-column: 1 / -1;
-      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      background: #0284c7;
       color: #ffffff;
       border: none;
       padding: 13px 12px;
@@ -336,16 +377,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.3);
     }
-    .btn-action-gps:disabled { opacity: 0.7; cursor: not-allowed; }
 
-    /* زر تواصل عبر واتساب فوق الشات الداخلي */
     .btn-above-chat-wa {
       width: 100%;
-      background: linear-gradient(90deg, #16a34a, #25D366);
+      background: #16a34a;
       color: #ffffff;
-      border: none;
       padding: 14px 16px;
       border-radius: 16px;
       font-size: 1rem;
@@ -356,10 +393,8 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-      transition: transform 0.15s ease;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
     }
-    .btn-above-chat-wa:hover { transform: translateY(-2px); }
 
     .no-phone-note {
       background: #f1f5f9;
@@ -376,51 +411,87 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.88rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
     input, textarea, select {
-      width: 100%; padding: 12px 14px; background: var(--surface-soft);
-      border: 1.5px solid var(--border-light); border-radius: 12px;
-      color: var(--text-dark); font-size: 0.95rem; font-weight: 600; outline: none; transition: 0.2s;
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--blue-bright); background: #ffffff; }
     textarea { resize: vertical; min-height: 80px; }
 
     .btn-main {
-      width: 100%; padding: 13px; border: none; border-radius: 14px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
       background: linear-gradient(90deg, var(--blue-mid), var(--blue-bright));
-      color: #ffffff; font-size: 1rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 8px 20px rgba(13, 91, 232, 0.3); transition: 0.2s; text-decoration: none;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
     }
-    .btn-main:hover { filter: brightness(1.06); }
-    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-main:disabled { opacity: 0.65; }
 
     .btn-whatsapp-full {
-      background: var(--whatsapp); color: #052e16;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+      background: var(--whatsapp);
+      color: #052e16;
     }
 
     .bottom-banner-pill {
-      background: #dbeafe; color: #1e40af; border-radius: 14px; padding: 11px 14px;
-      text-align: center; font-size: 0.88rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-top: auto;
     }
 
     .dash-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: #e2e8f0; padding: 5px; border-radius: 14px; margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
     .d-tab {
-      border: none; background: transparent; padding: 9px 6px; border-radius: 10px;
-      font-size: 0.85rem; font-weight: 800; color: #475569; cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
     }
-    .d-tab.active { background: #ffffff; color: var(--blue-bright); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .d-tab.active { background: #ffffff; color: var(--blue-bright); }
 
     .qr-preview-box {
-      text-align: center; padding: 16px; background: var(--surface-soft);
-      border-radius: 16px; border: 1px dashed #94a3b8; margin: 12px 0;
+      text-align: center;
+      padding: 16px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      border: 1px dashed #94a3b8;
+      margin: 12px 0;
     }
     .qr-preview-box img {
-      width: 150px; height: 150px; background: #ffffff; padding: 8px;
-      border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 150px;
+      height: 150px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
     }
 
     .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; }
@@ -442,11 +513,11 @@
     <div class="install-modal-card">
       <img src="logo.jpg" alt="شعار كلمني شكراً">
       <h3 style="font-weight:900; color:#062156;">تثبيت تطبيق «كلمني شكراً»</h3>
-      <p style="font-size:0.85rem; color:#64748b; margin-top:4px;">أضف التطبيق إلى شاشة هاتفك الرئيسية للوصول السريع بلوجو التطبيق:</p>
+      <p style="font-size:0.85rem; color:#64748b; margin-top:4px;">أضف التطبيق إلى شاشة هاتفك الرئيسية:</p>
       <div class="install-steps-box">
-        <div>📱 <strong>على هواتف أندرويد (Chrome):</strong><br>اضغط على الثلاث نقاط (⋮) في أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</div>
+        <div>📱 <strong>أندرويد (Chrome):</strong> اضغط الثلاث نقاط (⋮) بالأعلى ثم <strong>«تثبيت التطبيق»</strong>.</div>
         <hr style="border-color:#cbd5e1; margin:8px 0;">
-        <div>🍏 <strong>على هواتف آيفون (Safari):</strong><br>اضغط على زر المشاركة (⍗) في أسفل الشاشة ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</div>
+        <div>🍏 <strong>آيفون (Safari):</strong> اضغط زر المشاركة بالأسفل ثم <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</div>
       </div>
       <button class="btn-main" onclick="document.getElementById('installHelpModal').classList.remove('show')">فهمت، إغلاق</button>
     </div>
@@ -465,41 +536,25 @@
 
     <div class="menu-grid">
       <button class="menu-tile" onclick="handleAuthTileClick()">
-        <div class="tile-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
-          </svg>
-        </div>
+        <div class="tile-icon">🔐</div>
         <div class="tile-title" id="tileLoginTitle">تسجيل الدخول</div>
         <div class="tile-sub" id="tileLoginSub">إدارة استيكر سيارتك</div>
       </button>
 
       <button class="menu-tile" onclick="switchView('registerView')">
-        <div class="tile-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-        </div>
+        <div class="tile-icon">👤</div>
         <div class="tile-title">إنشاء حساب</div>
         <div class="tile-sub">فعّل كود سيارتك</div>
       </button>
 
       <button class="menu-tile" onclick="switchView('aboutView')">
-        <div class="tile-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-          </svg>
-        </div>
+        <div class="tile-icon">🚗</div>
         <div class="tile-title">اطلب الاستيكر</div>
         <div class="tile-sub">تعرف على الباقات</div>
       </button>
 
       <button class="menu-tile" onclick="switchView('scanSearchView')">
-        <div class="tile-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="8" y1="12" x2="16" y2="12"/>
-          </svg>
-        </div>
+        <div class="tile-icon">📷</div>
         <div class="tile-title">فحص / تفعيل كود</div>
         <div class="tile-sub">تنبيه ركنة أو لوحة</div>
       </button>
@@ -514,21 +569,21 @@
     </div>
   </section>
 
-  <!-- 2. شاشة البحث اليدوي برقم الاستيكر -->
+  <!-- 2. شاشة البحث اليدوي -->
   <section id="scanSearchView" class="view-section">
     <div class="app-topbar">
-      <button class="icon-btn" onclick="switchView('homeView')" title="رجوع">➜</button>
+      <button class="icon-btn" onclick="switchView('homeView')">➜</button>
       <div class="topbar-brand">
         <img src="logo.jpg" alt="لوجو">
         <h2>فحص أو تفعيل استيكر</h2>
       </div>
-      <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
+      <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
     </div>
 
     <div class="screen-body">
       <div class="white-card">
         <h3 style="margin-bottom:6px; font-weight:800;">أدخل رقم الاستيكر المطبوع</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">اكتب الرقم الموجود أسفل رمز QR على زجاج السيارة أو اللوحة المعدنية.</p>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">اكتب الرقم الموجود أسفل رمز QR:</p>
         
         <div class="form-group">
           <label>رقم الاستيكر</label>
@@ -539,7 +594,7 @@
 
       <div id="unregisteredCard" class="white-card" style="display:none; border-color:#3b82f6; background:#eff6ff;">
         <h3 style="color:#1e40af; margin-bottom:6px;">هذا الاستيكر جديد وغير مفعل</h3>
-        <p style="font-size:0.88rem; color:#334155; margin-bottom:14px;">يمكنك تفعيله وربطه بسيارتك الآن في أقل من دقيقة.</p>
+        <p style="font-size:0.88rem; color:#334155; margin-bottom:14px;">يمكنك تفعيله وربطه بسيارتك الآن.</p>
         <button class="btn-main" onclick="goActivateSticker()">تفعيل الاستيكر وإنشاء حساب</button>
       </div>
     </div>
@@ -548,12 +603,12 @@
   <!-- 3. شاشة التواصل مع صاحب السيارة -->
   <section id="finderView" class="view-section">
     <div class="app-topbar">
-      <button class="icon-btn" onclick="switchView('homeView')" title="رجوع">➜</button>
+      <button class="icon-btn" onclick="switchView('homeView')">➜</button>
       <div class="topbar-brand">
         <img src="logo.jpg" alt="لوجو">
         <h2 id="resTopTitle">سيارة مسجلة</h2>
       </div>
-      <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
+      <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
     </div>
 
     <div class="screen-body">
@@ -601,11 +656,11 @@
 
       <!-- بطاقة الشات / الرسالة الداخلية للمالك -->
       <div class="white-card">
-        <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
-          <span style="color:var(--blue-bright);">✉️</span> أرسل رسالة سريعة لصاحب السيارة
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">
+          ✉️ أرسل رسالة داخلية لصاحب السيارة
         </h3>
         <div class="form-group" style="margin-bottom:10px;">
-          <textarea id="finderMessage" placeholder="مثال: برجاء تحريك السيارة لأنها تغلق المدخل، أو عثرت على لوحة سيارتك..."></textarea>
+          <textarea id="finderMessage" placeholder="اكتب رسالتك هنا..."></textarea>
         </div>
         <div class="form-group" style="margin-bottom:12px;">
           <input type="text" id="finderContact" placeholder="رقم هاتفك للتواصل معك (اختياري)">
@@ -633,7 +688,7 @@
     <div class="screen-body">
       <div class="white-card">
         <h3 style="margin-bottom:4px;">مرحباً بك في كلمني شكراً</h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">ادخل إلى حسابك لإدارة بيانات سيارتك والرسائل الواردة.</p>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">ادخل إلى حسابك لإدارة بيانات سيارتك.</p>
 
         <div class="form-group">
           <label>اسم المستخدم</label>
@@ -648,7 +703,7 @@
     </div>
   </section>
 
-  <!-- 5. شاشة إنشاء حساب وتفعيل استيكر السيارة -->
+  <!-- 5. شاشة إنشاء حساب -->
   <section id="registerView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')">➜</button>
@@ -678,25 +733,25 @@
           <input type="password" id="regPassConfirm" placeholder="••••••••">
         </div>
         <div class="form-group">
-          <label>نوع السيارة أو وصفها (مثال: هيونداي النترا فضي)</label>
+          <label>نوع السيارة أو وصفها</label>
           <input type="text" id="regItemName" placeholder="سيارة ملاكي">
         </div>
         <div class="form-group">
-          <label>رقم الهاتف / الواتساب (مطلوب لتفعيل تنبيهات الركنة واللوحة) *</label>
+          <label>رقم الهاتف / الواتساب *</label>
           <input type="tel" id="regContact" placeholder="01xxxxxxxxx">
         </div>
         <div class="form-group">
-          <label>البريد الإلكتروني للإشعارات الفورية (اختياري)</label>
+          <label>البريد الإلكتروني للإشعارات (اختياري)</label>
           <input type="email" id="regEmail" placeholder="name@example.com">
         </div>
         <div class="form-group">
-          <label>رسالة تظهر لمن يمسح الكود (ملاحظة ركنة أو مكافأة للوحة)</label>
-          <textarea id="regRewardMsg" placeholder="مثال: لو سيارتي مضايقاك كلمني فوراً، أو توجد مكافأة لمن يعثر على اللوحة المعدنية..."></textarea>
+          <label>رسالة تظهر لمن يمسح الكود (اختياري)</label>
+          <textarea id="regRewardMsg" placeholder="اكتب ملاحظتك أو رسالة المكافأة..."></textarea>
         </div>
         <div class="form-group">
           <label class="checkbox-row">
             <input type="checkbox" id="regShowPhone" checked>
-            <span>تفعيل أزرار الاتصال والواتساب وإرسال الموقع لمن يمسح الكود</span>
+            <span>تفعيل أزرار الاتصال والواتساب لمن يمسح الكود</span>
           </label>
         </div>
         <button class="btn-main" id="btnRegister" onclick="handleRegister()">تفعيل الاستيكر وإنشاء الحساب</button>
@@ -704,7 +759,7 @@
     </div>
   </section>
 
-  <!-- 6. شاشة معلومات عنا وطلب باقة السيارة -->
+  <!-- 6. شاشة طلب الاستيكر -->
   <section id="aboutView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')">➜</button>
@@ -717,20 +772,14 @@
 
     <div class="screen-body">
       <div class="white-card">
-        <h3 style="color:var(--blue-mid); margin-bottom:8px;">لماذا تحتاج استيكر «كلمني شكراً» في سيارتك؟</h3>
-        <p style="font-size:0.9rem; color:#334155; line-height:1.6; margin-bottom:12px;">
-          حل ذكي مزدوج لكل سائق سيارة: بدلاً من كتابة رقم هاتفك على ورقة مكشوفة على التابلوه أو القلق من سقوط اللوحة المعدنية في المطبات والأمطار:
+        <h3 style="color:var(--blue-mid); margin-bottom:8px;">لماذا تحتاج استيكر «كلمني شكراً»؟</h3>
+        <p style="font-size:0.9rem; color:#334155; line-height:1.6;">
+          حل ذكي مزدوج لكل سائق سيارة: استيكر للزجاج الأمامي للتنبيه عند الركنة، واستيكر مقاوم للماء للوحة المعدنية لاستعادتها عبر GPS في حال سقوطها.
         </p>
-        <ul style="font-size:0.88rem; color:#1e293b; padding-right:18px; line-height:1.8;">
-          <li><strong>على الزجاج الأمامي:</strong> أي شخص متضرر من ركنة السيارة يمسح الكود ويضغط «تنبيه ركنة» ليصلك إشعار فوراً دون كشف رقمك إلا بإذنك.</li>
-          <li><strong>على اللوحة المعدنية:</strong> استيكر مقاوم للماء والشمس؛ من يعثر على لوحتك يرسل لك موقعها على الخريطة (GPS) بضغطة زر.</li>
-        </ul>
       </div>
 
       <div class="white-card">
-        <h3 style="margin-bottom:4px;">اطلب باقة سيارتك الآن</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">سيتم تحويلك لواتساب المبيعات لتأكيد الطلب:</p>
-
+        <h3 style="margin-bottom:8px;">اطلب باقة سيارتك الآن</h3>
         <div class="form-group">
           <label>الاسم بالكامل</label>
           <input type="text" id="orderName" placeholder="اكتب اسمك">
@@ -738,10 +787,9 @@
         <div class="form-group">
           <label>الباقة المطلوبة</label>
           <select id="orderQty">
-            <option value="باقة السيارة (استيكر زجاج + استيكر لوحة معدنية)" selected>باقة السيارة (استيكر زجاج + استيكر لوحة)</option>
+            <option value="باقة السيارة (استيكر زجاج + استيكر لوحة)" selected>باقة السيارة (استيكر زجاج + استيكر لوحة)</option>
             <option value="باقة سيارتين (4 استيكرات)">باقة سيارتين (4 استيكرات)</option>
             <option value="استيكر لوحة موتوسيكل">استيكر لوحة موتوسيكل</option>
-            <option value="طلب جملة للمعارض والمغاسل">طلب جملة للمعارض والمغاسل</option>
           </select>
         </div>
         <div class="form-group">
@@ -758,12 +806,12 @@
   <!-- 7. لوحة تحكم العميل -->
   <section id="dashboardView" class="view-section">
     <div class="app-topbar">
-      <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
+      <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
       <div class="topbar-brand">
         <img src="logo.jpg" alt="لوجو">
         <h2>حسابي (<span id="dashUsername"></span>)</h2>
       </div>
-      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج" style="background:rgba(220,38,38,0.85);">⏻</button>
+      <button class="icon-btn" onclick="logout()" style="background:rgba(220,38,38,0.85);">⏻</button>
     </div>
 
     <div class="screen-body">
@@ -792,17 +840,17 @@
             <input type="email" id="setEmail" placeholder="name@example.com">
           </div>
           <div class="form-group">
-            <label>الرسالة التي تظهر لمن يمسح الكود (ركنة أو مكافأة اللوحة)</label>
+            <label>الرسالة التي تظهر لمن يمسح الكود</label>
             <textarea id="setRewardMsg" placeholder="اكتب رسالتك هنا..."></textarea>
           </div>
           <div class="form-group">
             <label class="checkbox-row">
               <input type="checkbox" id="setShowPhone">
-              <span>تفعيل أزرار الاتصال والواتساب وإرسال الموقع لمن يمسح الكود</span>
+              <span>تفعيل أزرار الاتصال والواتساب لمن يمسح الكود</span>
             </label>
           </div>
           <div class="form-group">
-            <label>كلمة مرور جديدة (اتركها فارغة لعدم التغيير)</label>
+            <label>كلمة مرور جديدة (اختياري)</label>
             <input type="password" id="setNewPass" placeholder="••••••••">
           </div>
           <button class="btn-main" onclick="handleUpdateSettings()">حفظ التعديلات</button>
@@ -840,16 +888,14 @@
     deferredInstallPrompt = null;
     const btn = document.getElementById("btnInstallApp");
     if (btn) btn.style.display = "none";
-    showAlert("تم تثبيت تطبيق «كلمني شكراً» على شاشة هاتفك بنجاح!", "success");
+    showAlert("تم تثبيت تطبيق «كلمني شكراً» بنجاح!", "success");
   });
 
   async function triggerAppInstall() {
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        deferredInstallPrompt = null;
-      }
+      if (outcome === 'accepted') deferredInstallPrompt = null;
     } else {
       document.getElementById("installHelpModal").classList.add("show");
     }
@@ -926,7 +972,6 @@
     const name = document.getElementById("orderName").value.trim() || "عميل جديد";
     const qty = document.getElementById("orderQty").value;
     const city = document.getElementById("orderCity").value.trim() || "غير محدد";
-
     const msg = `مرحباً «كلمني شكراً»، أرغب في طلب:\n- الاسم: ${name}\n- الباقة: ${qty}\n- العنوان: ${city}`;
     window.open(`https://wa.me/${SALES_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   }
@@ -986,8 +1031,8 @@
 
         if (activeOwnerPhone) {
           const waNumber = formatWhatsAppNumber(activeOwnerPhone);
-          const parkingWaText = encodeURIComponent(`🚨 تنبيه ركنة من «كلمني شكراً» (كود ${activeStickerId}):\nمرحباً، سيارتك (${activeItemName}) تغلق الطريق أو متوقفة صف ثاني، برجاء الحضور لتحريكها ولك جزيل الشكر.`);
-          const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر استيكر «كلمني شكراً» رقم: ${activeStickerId}`);
+          const parkingWaText = encodeURIComponent(`🚨 تنبيه ركنة من «كلمني شكراً» (كود ${activeStickerId}): سيارتك (${activeItemName}) تغلق الطريق.`);
+          const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر كود «كلمني شكراً» رقم: ${activeStickerId}`);
           const waLink = `https://wa.me/${waNumber}?text=${generalWaText}`;
           
           document.getElementById("btnParkingAlert").href = `https://wa.me/${waNumber}?text=${parkingWaText}`;
@@ -1016,13 +1061,13 @@
   }
 
   function sendLocationViaWhatsapp() {
-    if (!activeOwnerPhone) return showAlert("واتساب المالك غير متاح، أرسل رسالة داخلية بالأسفل.", "error");
+    if (!activeOwnerPhone) return showAlert("واتساب المالك غير متاح.", "error");
     if (!navigator.geolocation) return showAlert("متصفحك لا يدعم تحديد الموقع.", "error");
 
     const btn = document.getElementById("btnSendGpsWhatsapp");
     const orig = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = "⏳ جاري تحديد موقعك بدقة...";
+    btn.innerHTML = "⏳ جاري تحديد موقعك...";
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -1030,13 +1075,13 @@
         btn.innerHTML = orig;
         const mapsLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
         const waNumber = formatWhatsAppNumber(activeOwnerPhone);
-        const msg = `مرحباً، لقد عثرت على اللوحة المعدنية لسيارتك (${activeItemName}) المرتبطة بكود «كلمني شكراً» رقم (${activeStickerId}).\nهذا موقعي الحالي لاستلام اللوحة:\n${mapsLink}`;
+        const msg = `مرحباً، عثرت على لوحة سيارتك (${activeItemName}) كود (${activeStickerId}). موقعي الحالي:\n${mapsLink}`;
         window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
       },
       () => {
         btn.disabled = false;
         btn.innerHTML = orig;
-        showAlert("يرجى تفعيل الموقع (GPS) في هاتفك والمحاولة مرة أخرى.", "error");
+        showAlert("يرجى تفعيل الموقع (GPS) في هاتفك.", "error");
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
@@ -1085,8 +1130,8 @@
     const showPhone = document.getElementById("regShowPhone").checked;
 
     if (!stickerId) return showAlert("يرجى إدخال رقم الاستيكر", "error");
-    if (username.length < 3) return showAlert("اسم المستخدم يجب أن يكون 3 أحرف على الأقل", "error");
-    if (password.length < 6) return showAlert("كلمة المرور يجب أن تكون 6 أحرف على الأقل", "error");
+    if (username.length < 3) return showAlert("اسم المستخدم 3 أحرف على الأقل", "error");
+    if (password.length < 6) return showAlert("كلمة المرور 6 أحرف على الأقل", "error");
     if (password !== confirm) return showAlert("كلمتا المرور غير متطابقتين", "error");
 
     const btn = document.getElementById("btnRegister");
