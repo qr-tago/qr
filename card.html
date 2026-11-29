@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR-Tago | طباعة كروت الإرشاد والتفعيل</title>
+  <title>كلمني شكراً | طباعة كروت الإرشاد للسيارات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
@@ -20,8 +20,7 @@
       top: 0;
       z-index: 100;
     }
-    .top-bar h1 { font-size: 1.2rem; color: #3b82f6; }
-    .top-bar h1 span { color: white; }
+    .top-bar h1 { font-size: 1.2rem; color: #60a5fa; }
     .btn-print {
       background: #10b981;
       color: white;
@@ -69,8 +68,7 @@
       border-bottom: 1.5px solid #e2e8f0;
       padding-bottom: 2mm;
     }
-    .brand { font-size: 12pt; font-weight: 900; color: #2563eb; }
-    .brand span { color: #0f172a; }
+    .brand { font-size: 12pt; font-weight: 900; color: #0d5be8; }
     .tag-pill {
       background: #eff6ff;
       color: #1d4ed8;
@@ -84,12 +82,12 @@
     .steps {
       list-style: none;
       margin: 2mm 0;
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: 700;
       color: #1e293b;
-      line-height: 1.55;
+      line-height: 1.5;
     }
-    .steps li strong { color: #2563eb; }
+    .steps li strong { color: #0d5be8; }
 
     .card-footer {
       display: flex;
@@ -103,7 +101,7 @@
       font-weight: 800;
       color: #334155;
     }
-    .card-footer .url { direction: ltr; color: #2563eb; }
+    .card-footer .url { direction: ltr; color: #0d5be8; }
 
     @media print {
       @page { size: A4 portrait; margin: 0; }
@@ -125,7 +123,7 @@
 <body>
 
   <div class="top-bar">
-    <h1>QR-<span>Tago</span> | كروت الإرشاد المصاحبة للاستيكر (10 كروت / ورقة A4)</h1>
+    <h1>كلمني شكراً | كروت الإرشاد للسيارات (10 كروت / ورقة A4)</h1>
     <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button>
   </div>
 
@@ -140,13 +138,13 @@
       html += `
         <div class="guide-card">
           <div class="card-header">
-            <div class="brand">QR-<span>Tago</span></div>
-            <div class="tag-pill">دليل التفعيل السريع</div>
+            <div class="brand">كلمني شكراً 🚗</div>
+            <div class="tag-pill">دليل تفعيل السيارة</div>
           </div>
           <ul class="steps">
-            <li><strong>1. الصق الاستيكر</strong> على هاتفك، محفظتك، أو مفاتيحك.</li>
-            <li><strong>2. امسح رمز QR</strong> بكاميرا الهاتف واضغط <strong>«تفعيل الاستيكر»</strong>.</li>
-            <li><strong>3. أدخل الرقم المطبوع</strong> أسفل الكود وأنشئ حسابك ورسالة المكافأة.</li>
+            <li><strong>1. الصق الاستيكر</strong> على زجاج السيارة الأمامي أو اللوحة المعدنية.</li>
+            <li><strong>2. امسح رمز QR</strong> بكاميرا هاتفك واختر <strong>«إنشاء حساب»</strong>.</li>
+            <li><strong>3. أدخل الرقم المطبوع</strong> أسفل الكود ورقم هاتفك لتصلك تنبيهات الركنة أو اللوحة.</li>
           </ul>
           <div class="card-footer">
             <span>واتساب الدعم: 01110008872</span>
