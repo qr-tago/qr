@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>كلمني شكراً | نظام التواصل الذكي للسيارات</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -25,7 +27,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     
     body {
-      background: #0a1938;
+      background: #040b1a;
       color: var(--text-dark);
       min-height: 100vh;
       display: flex;
@@ -41,7 +43,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
       overflow-x: hidden;
     }
 
@@ -70,57 +72,49 @@
     .view-section { display: none; flex: 1; flex-direction: column; }
     .view-section.active { display: flex; }
 
-    /* الشاشة الرئيسية */
+    /* الشاشة الرئيسية متناسقة مع لوجو النيون الداكن */
     .home-screen {
-      background: radial-gradient(circle at 50% 18%, #ffffff 0%, #dbeafe 26%, #1d5ed8 58%, #072259 100%);
+      background: radial-gradient(circle at 50% 22%, #0c2454 0%, #071533 55%, #040b1a 100%);
       color: #ffffff;
-      padding: 28px 20px 24px;
+      padding: 26px 20px 24px;
       justify-content: space-between;
     }
 
-    .brand-hero { text-align: center; margin-top: 8px; }
-    .brand-icon-wrap {
-      width: 74px; height: 74px; margin: 0 auto 4px;
-      display: flex; align-items: center; justify-content: center;
+    .brand-hero { text-align: center; margin-top: 6px; }
+    
+    /* إطار عرض اللوجو الجديد */
+    .app-logo-frame {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 14px;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(145deg, #38bdf8, #0d5be8);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.45), 0 12px 28px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
     }
-    .brand-title {
-      font-size: 2.2rem; font-weight: 900; color: #062566;
-      letter-spacing: -0.5px; line-height: 1.15;
-      text-shadow: 0 2px 10px rgba(255,255,255,0.85);
-    }
-    .brand-subtitle {
-      font-size: 1rem; font-weight: 800; color: #0f172a; margin-top: 4px;
+    .app-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
     }
 
-    .hero-visual {
-      margin: 16px auto 12px;
-      display: flex; align-items: center; justify-content: center; position: relative;
+    .brand-subtitle {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      margin-top: 4px;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
     }
-    .qr-glow-box {
-      width: 118px; height: 138px;
-      background: linear-gradient(145deg, #0b1c3d, #132d63);
-      border: 2px solid rgba(147, 197, 253, 0.6);
-      border-radius: 18px; padding: 12px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 15px 35px rgba(3, 15, 45, 0.65), 0 0 25px rgba(59, 130, 246, 0.5);
-      transform: rotate(-4deg);
-    }
-    .qr-glow-box svg { width: 82px; height: 82px; fill: #ffffff; }
-    .car-badge-pill {
-      width: 78px; height: 78px; border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff, #e2e8f0);
-      border: 4px solid #cbd5e1;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      margin-right: -18px; margin-top: 38px; z-index: 2;
-      text-align: center;
-      padding: 4px;
-    }
-    .car-badge-pill span { font-size: 0.65rem; font-weight: 900; color: #062566; margin-top: 2px; line-height: 1.1; }
 
     .tagline-center {
-      text-align: center; font-size: 1.08rem; font-weight: 800;
-      color: #ffffff; margin-bottom: 16px; text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin: 10px 0 18px;
     }
 
     .menu-grid {
@@ -130,11 +124,11 @@
       background: rgba(255, 255, 255, 0.96);
       border: none; border-radius: 20px; padding: 18px 12px;
       text-align: center; cursor: pointer;
-      box-shadow: 0 10px 25px rgba(3, 18, 54, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .menu-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(3, 18, 54, 0.45); }
+    .menu-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25); }
     .tile-icon {
       width: 42px; height: 42px; border-radius: 12px;
       background: var(--blue-light); color: var(--blue-bright);
@@ -145,24 +139,31 @@
 
     .home-footer {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      color: rgba(255, 255, 255, 0.9); font-size: 0.85rem; font-weight: 700; padding-top: 6px;
+      color: rgba(255, 255, 255, 0.85); font-size: 0.85rem; font-weight: 700; padding-top: 6px;
     }
     .home-footer::before, .home-footer::after {
-      content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.3);
+      content: ""; flex: 1; height: 1px; background: rgba(147, 197, 253, 0.25);
     }
 
-    /* شريط الرأس الداخلي */
+    /* شريط الرأس الداخلي مع صورة اللوجو المصغرة */
     .app-topbar {
-      background: linear-gradient(90deg, var(--blue-mid), var(--blue-bright));
-      color: #ffffff; padding: 16px 18px;
+      background: linear-gradient(90deg, #07193d, #0d5be8);
+      color: #ffffff; padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 4px 14px rgba(13, 91, 232, 0.25);
       position: sticky; top: 0; z-index: 50;
     }
-    .app-topbar h2 { font-size: 1.12rem; font-weight: 800; margin: 0; }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .topbar-brand img {
+      width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
+      border: 1.5px solid #38bdf8;
+    }
+    .app-topbar h2 { font-size: 1.08rem; font-weight: 800; margin: 0; }
     .icon-btn {
       background: rgba(255, 255, 255, 0.16); border: none; color: #ffffff;
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s;
     }
     .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
@@ -198,7 +199,6 @@
     }
     .reward-pill strong { display: block; color: #b45309; margin-bottom: 2px; }
 
-    /* أزرار التنبيه السريع للسيارة */
     .quick-contact-box {
       background: #ffffff;
       border: 1.5px solid #bfdbfe;
@@ -361,27 +361,10 @@
   <!-- 1. الشاشة الرئيسية -->
   <section id="homeView" class="view-section home-screen active">
     <div class="brand-hero">
-      <div class="brand-icon-wrap">
-        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
-          <path d="M26 10C17.163 10 10 17.163 10 26C10 37.5 26 54 26 54C26 54 42 37.5 42 26C42 17.163 34.837 10 26 10ZM26 31.5C22.962 31.5 20.5 29.038 20.5 26C20.5 22.962 22.962 20.5 26 20.5C29.038 20.5 31.5 22.962 31.5 26C31.5 29.038 29.038 31.5 26 31.5Z" fill="#0d5be8"/>
-          <path d="M46 18C48.8 20.8 50.5 24.7 50.5 29C50.5 33.3 48.8 37.2 46 40" stroke="#0d5be8" stroke-width="4" stroke-linecap="round"/>
-          <path d="M52 13C56.2 17.2 58.8 22.8 58.8 29C58.8 35.2 56.2 40.8 52 45" stroke="#0d5be8" stroke-width="4" stroke-linecap="round"/>
-        </svg>
+      <div class="app-logo-frame">
+        <img src="logo.jpg" alt="شعار كلمني شكراً">
       </div>
-      <div class="brand-title">كلمني شكراً</div>
       <div class="brand-subtitle">التواصل الذكي للركنة وحماية اللوحة المعدنية</div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="qr-glow-box">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-5 0h2v3h-2v-3zm2 3h3v2h-3v-2zm-2 2h2v3h-2v-3zm3 2h3v1h-3v-1zm2-4h1v3h-1v-3z"/>
-        </svg>
-      </div>
-      <div class="car-badge-pill">
-        <span style="font-size:1.3rem;">🚗</span>
-        <span>كلمني شكراً</span>
-      </div>
     </div>
 
     <div class="tagline-center">اركن مطمئن .. واحمي نمرة عربيتك</div>
@@ -437,7 +420,10 @@
   <section id="scanSearchView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')" title="رجوع">➜</button>
-      <h2>فحص أو تفعيل استيكر</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2>فحص أو تفعيل استيكر</h2>
+      </div>
       <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
     </div>
 
@@ -461,11 +447,14 @@
     </div>
   </section>
 
-  <!-- 3. شاشة التواصل مع صاحب السيارة (الركنة أو اللوحة المعدنية) -->
+  <!-- 3. شاشة التواصل مع صاحب السيارة -->
   <section id="finderView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')" title="رجوع">➜</button>
-      <h2 id="resTopTitle">سيارة مسجلة</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2 id="resTopTitle">سيارة مسجلة</h2>
+      </div>
       <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
     </div>
 
@@ -484,13 +473,11 @@
         </div>
       </div>
 
-      <!-- رسالة صاحب السيارة أو المكافأة -->
       <div id="rewardBox" class="reward-pill" style="display:none;">
         <strong>📌 ملاحظة / مكافأة من صاحب السيارة:</strong>
         <span id="resRewardText"></span>
       </div>
 
-      <!-- أزرار التنبيه السريع لصاحب السيارة -->
       <div id="directContactSection" class="quick-contact-box" style="display:none;">
         <div class="quick-contact-title">تواصل سريع بضغطة واحدة مع صاحب السيارة</div>
         <div class="contact-actions-grid">
@@ -509,7 +496,6 @@
         صاحب السيارة يفضّل التواصل عبر الرسائل الفورية بالأسفل وسيصله تنبيه فوري.
       </div>
 
-      <!-- بطاقة إرسال رسالة داخلية للمالك -->
       <div class="white-card">
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
           <span style="color:var(--blue-bright);">✉️</span> أرسل رسالة سريعة لصاحب السيارة
@@ -533,7 +519,10 @@
   <section id="loginView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')">➜</button>
-      <h2>تسجيل الدخول</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2>تسجيل الدخول</h2>
+      </div>
       <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
     </div>
 
@@ -559,7 +548,10 @@
   <section id="registerView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')">➜</button>
-      <h2>تفعيل استيكر السيارة</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2>تفعيل استيكر السيارة</h2>
+      </div>
       <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
     </div>
 
@@ -612,7 +604,10 @@
   <section id="aboutView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')">➜</button>
-      <h2>عن «كلمني شكراً» والطلب</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2>عن «كلمني شكراً» والطلب</h2>
+      </div>
       <button class="icon-btn" onclick="switchView('homeView')">⌂</button>
     </div>
 
@@ -660,7 +655,10 @@
   <section id="dashboardView" class="view-section">
     <div class="app-topbar">
       <button class="icon-btn" onclick="switchView('homeView')" title="الرئيسية">⌂</button>
-      <h2>حسابي (<span id="dashUsername"></span>)</h2>
+      <div class="topbar-brand">
+        <img src="logo.jpg" alt="لوجو">
+        <h2>حسابي (<span id="dashUsername"></span>)</h2>
+      </div>
       <button class="icon-btn" onclick="logout()" title="تسجيل الخروج" style="background:rgba(220,38,38,0.85);">⏻</button>
     </div>
 
