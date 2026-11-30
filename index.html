@@ -318,18 +318,64 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
       transition: transform 0.15s ease;
     }
     .btn-above-chat-wa:hover {
       transform: translateY(-2px);
     }
+
+    /* زر إرسال موقع اللوحة المعدنية GPS */
+    .btn-gps-wa {
+      width: 100%;
+      background: #eff6ff;
+      color: #0b3c96;
+      border: 1.5px solid #93c5fd;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: 0.2s;
+    }
+    .btn-gps-wa:hover { background: #dbeafe; }
+    .btn-gps-wa:disabled { opacity: 0.65; cursor: not-allowed; }
+
     .wa-svg-icon {
       width: 24px;
       height: 24px;
       fill: #ffffff;
       flex-shrink: 0;
+    }
+
+    /* أزرار الرسائل الجاهزة السريعة (Quick Chips) */
+    .quick-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .quick-chip:hover, .quick-chip:active {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #0b3c96;
     }
 
     .form-group { margin-bottom: 14px; }
@@ -552,7 +598,7 @@
         <span id="resRewardText"></span>
       </div>
 
-      <!-- زرار الواتساب فقط فوق مربع الرسالة الداخلية مباشرة -->
+      <!-- زرار الواتساب الرئيسي فوق مربع الرسالة الداخلية -->
       <a id="btnAboveChatWhatsapp" href="#" target="_blank" class="btn-above-chat-wa" style="display:none;">
         <svg class="wa-svg-icon" viewBox="0 0 24 24">
           <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
@@ -560,13 +606,26 @@
         <span>تواصل عبر واتساب</span>
       </a>
 
+      <!-- زر مشاركة موقع اللوحة المعدنية GPS عبر واتساب -->
+      <button type="button" id="btnSendGpsWhatsapp" class="btn-gps-wa" style="display:none;" onclick="sendLocationViaWhatsapp()">
+        📍 عثرت على اللوحة المعدنية (إرسال موقعي GPS)
+      </button>
+
       <!-- بطاقة الشات / الرسالة الداخلية للمالك -->
       <div class="white-card">
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">
           ✉️ أرسل رسالة داخلية لصاحب السيارة
         </h3>
+
+        <!-- اختصارات رسائل جاهزة بضغطة واحدة -->
+        <div class="quick-chips-wrap">
+          <button type="button" class="quick-chip" onclick="fillQuickMessage('🚗 مرحباً، سيارتك تغلق الطريق / متوقفة صف ثاني، برجاء تحريكها ولك جزيل الشكر.')">🚗 سيارتك قافلة الطريق</button>
+          <button type="button" class="quick-chip" onclick="fillQuickMessage('🚨 مرحباً، لقد عثرت على اللوحة المعدنية لسيارتك وأود تسليمها لك.')">🚨 عثرت على اللوحة المعدنية</button>
+          <button type="button" class="quick-chip" onclick="fillQuickMessage('💡 تنبيه: أنوار السيارة أو الزجاج مفتوح، برجاء الاطمئنان عليها.')">💡 أنوار / زجاج مفتوح</button>
+        </div>
+
         <div class="form-group" style="margin-bottom:10px;">
-          <textarea id="finderMessage" placeholder="اكتب رسالتك هنا..."></textarea>
+          <textarea id="finderMessage" placeholder="اختر رسالة جاهزة بالأعلى أو اكتب رسالتك هنا..."></textarea>
         </div>
         <div class="form-group" style="margin-bottom:12px;">
           <input type="text" id="finderContact" placeholder="رقم هاتفك للتواصل معك (اختياري)">
@@ -647,7 +706,7 @@
           <input type="tel" id="regContact" placeholder="01xxxxxxxxx">
         </div>
         <div class="form-group">
-          <label>البريد الإلكتروني للإشعارات (اختياري)</label>
+          <label>البريد الإلكتروني للإشعارات الفورية (اختياري)</label>
           <input type="email" id="regEmail" placeholder="name@example.com">
         </div>
         <div class="form-group">
@@ -675,7 +734,7 @@
       <div class="white-card">
         <h3 style="color:var(--blue-mid); margin-bottom:8px;">لماذا تحتاج استيكر «كلمني شكراً»؟</h3>
         <p style="font-size:0.9rem; color:#334155; line-height:1.6;">
-          حل ذكي مزدوج لكل سائق سيارة: استيكر للزجاج الأمامي للتنبيه عند الركنة، واستيكر مقاوم للماء للوحة المعدنية لاستعادتها في حال سقوطها.
+          حل ذكي مزدوج لكل سائق سيارة: استيكر للزجاج الأمامي للتنبيه عند الركنة، واستيكر مقاوم للماء للوحة المعدنية لاستعادتها عبر GPS في حال سقوطها.
         </p>
       </div>
 
@@ -864,6 +923,12 @@
     switchView("registerView");
   }
 
+  function fillQuickMessage(text) {
+    const box = document.getElementById("finderMessage");
+    box.value = text;
+    box.focus();
+  }
+
   function orderViaWhatsapp() {
     const name = document.getElementById("orderName").value.trim() || "عميل جديد";
     const qty = document.getElementById("orderQty").value;
@@ -887,6 +952,12 @@
       body: JSON.stringify(payload)
     });
     return await res.json();
+  }
+
+  // إرسال إشعار صامت عند مسح الكود
+  function notifyOwnerOfScan(stickerId) {
+    if (!stickerId) return;
+    postToServer({ action: "scanAlert", stickerId: stickerId }).catch(() => {});
   }
 
   async function handleLookup() {
@@ -923,16 +994,21 @@
         }
 
         const aboveChatWaBtn = document.getElementById("btnAboveChatWhatsapp");
+        const gpsBtn = document.getElementById("btnSendGpsWhatsapp");
+
         if (activeOwnerPhone) {
           const waNumber = formatWhatsAppNumber(activeOwnerPhone);
           const generalWaText = encodeURIComponent(`مرحباً، أتواصل معك بخصوص سيارتك (${activeItemName}) عبر كود «كلمني شكراً» رقم: ${activeStickerId}`);
           aboveChatWaBtn.href = `https://wa.me/${waNumber}?text=${generalWaText}`;
           aboveChatWaBtn.style.display = "flex";
+          gpsBtn.style.display = "flex";
         } else {
           aboveChatWaBtn.style.display = "none";
+          gpsBtn.style.display = "none";
         }
 
         switchView("finderView");
+        notifyOwnerOfScan(activeStickerId);
       } else {
         switchView("scanSearchView");
         document.getElementById("unregisteredCard").style.display = "block";
@@ -942,6 +1018,33 @@
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = "متابعة"; }
     }
+  }
+
+  function sendLocationViaWhatsapp() {
+    if (!activeOwnerPhone) return showAlert("رقم الواتساب غير مسجل لهذا الكود.", "error");
+    if (!navigator.geolocation) return showAlert("متصفحك لا يدعم تحديد الموقع.", "error");
+
+    const btn = document.getElementById("btnSendGpsWhatsapp");
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = "⏳ جاري تحديد موقعك...";
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        const mapsLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+        const waNumber = formatWhatsAppNumber(activeOwnerPhone);
+        const msg = `مرحباً، لقد عثرت على اللوحة المعدنية لسيارتك (${activeItemName}) كود (${activeStickerId}).\nموقعي الحالي لاستلام اللوحة:\n${mapsLink}`;
+        window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      },
+      () => {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        showAlert("يرجى تفعيل الموقع (GPS) في هاتفك.", "error");
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
   }
 
   async function handleSendMessage() {
